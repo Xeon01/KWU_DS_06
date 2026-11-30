@@ -73,7 +73,7 @@ flowchart LR
     buckets_[1] ──> [key | val | next] ──> [key | val | next] ──> nullptr
     buckets_[2] ──> [key | val | next] ──> nullptr
 
-[2] ds::Queue<T> (Circular Buffer)
+[2] ds::Queue<T> (Circular Buffer, 원형 큐)
     ┌───┬───┬───┬───┬───┬───┬───┬───┐
     │   │   │ A │ B │ C │ D │   │   │   tail_ = (tail_ + 1) % cap_
     └───┴───┴───┴───┴───┴───┴───┴───┘   head_ = (head_ + 1) % cap_
@@ -233,6 +233,6 @@ flowchart LR
 | `Postprocessing/congestion.cpp` | 시간대별 재차인원 및 혼잡도 계산 | `RouteMatcher` 문자열 매칭, 승하차 균형 보정, 누적 재차 스캔, P99 백분위 정규화 |
 | `Search/Datastructure.hpp` | 자체 C++ 자료구조/알고리즘 라이브러리 | `Array`, `Vector`, `Queue`, `PriorityQueue`, `HashMap`, `HashSet`, `OrderedSet`(AVL), `stableSort` |
 | `Search/Graph.hpp`, `Graph.cpp` | 방향 멀티그래프 및 바이너리 I/O | `idToIdx` 해시 매핑, 인접/역인접 리스트, `BUSG` v2 직렬화, BFS, 정적 Dijkstra |
-| `Search/Pathfinder.cpp` | 시간 의존 경로 탐색 CLI 엔진 | `UnifiedStopIndex`, 확장 상태 공간 `(stop, hour)` Dijkstra, 다중 목적지 도달성 탐색 |
+| `Search/Pathfinder.cpp` | 시간 의존 경로 탐색 C++ 엔진 | `UnifiedStopIndex`, 확장 상태 공간 `(stop, hour)` Dijkstra, 다중 목적지 도달성 탐색 |
 | `UI/bus_route_logic.py`, `dashboard.py` | 공간 매칭, C++ 연동 및 웹 시각화 | Haversine 거리, 후보 정류장 연결성 필터링, 연속 구간 병합(`group_legs_with_styles`), Folium 지도 |
 | `tests/test_pipeline.cpp`, `test_ui_pathfinder.py` | C++ / Python 파이프라인 통합 검증 | 그래프 단위 테스트, 바이너리 손상 방어, 시간 경계 전이 및 UI 연동 테스트 |
