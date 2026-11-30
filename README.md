@@ -21,7 +21,7 @@
 | 탐색 모드 | 간선 가중치 수식 | 비고 |
 | :--- | :--- | :--- |
 | 최단 시간 (`alpha = 0`) | `cost = travelTime` | 순수 이동 시간 최소화 |
-| 혼잡 회피 (`alpha > 0`) | `cost = travelTime * (1.0 + alpha * congestion)` | UI 기본값 `alpha = 4.0` |
+| 혼잡 회피 (`alpha > 0`) | `cost = travelTime * (1.0 + alpha * congestion)` | 혼잡도 가중치 부여, 기본값: `alpha = 4.0` |
 | 극단적 혼잡 회피 (`--extreme`) | `cost = congestion * travelTime` | 혼잡 구간 노출 최소화 |
 
 ---
